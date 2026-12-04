@@ -109,8 +109,6 @@ git clone https://github.com/mizoo-snow21/genie-ontology-ingest-template.git
      --domain domains/<domain_id>
    ```
 
-スクリプトのテストは `python3 -m unittest discover tests` で実行できます。
-
 ## セキュリティと制約
 
 - **CMK 暗号化に非対応です。** Pages の本文・名前・説明・同義語には個人情報（PII）や規制対象の実データを入れないでください。
@@ -128,8 +126,6 @@ git clone https://github.com/mizoo-snow21/genie-ontology-ingest-template.git
 │   └── POLLUTION_CHECKLIST.md       # 公開前・継続運用の汚染チェックリスト
 ├── skill/
 │   └── ontology-ingest/SKILL.md     # Genie Code CLI 用 Skill
-├── scripts/
-│   └── ingest_pages.py              # 汚染ゲート + Pages / Asset Link API 取り込み本体
-└── tests/
-    └── test_ingest_pages.py         # スクリプトのテスト（python3 -m unittest discover tests）
+└── scripts/
+    └── ingest_pages.py              # 汚染ゲート + Pages / Asset Link API 取り込み本体
 ```
