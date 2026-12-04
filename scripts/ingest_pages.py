@@ -5,6 +5,8 @@
   apply   curated_plan.json -> idempotent upsert of `ready` pages + Asset Links
   cleanup delete only the pages this tool created (recorded in created_pages.json)
 """
+from __future__ import annotations
+
 import argparse, configparser, csv, datetime as dt, io, json, os, re, shutil, subprocess, sys, tempfile, unicodedata, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from dataclasses import asdict, dataclass, field
@@ -71,7 +73,7 @@ def parse_candidate(d: dict, default_type: str, default_ref: str) -> Candidate:
         related_assets=as_list(d.get("related_assets")),
         source_type=str(d.get("source_type") or default_type).strip(),
         source_ref=str(d.get("source_ref") or default_ref).strip(),
-        updated=dt.date.fromisoformat(raw_updated).isoformat(),
+        updated=dt.date.fromisoformat(re.sub(r"^(\d{4})(\d{2})(\d{2})$", r"\1-\2-\3", raw_updated)).isoformat(),  # YYYYMMDD too, on any Python 3.9+
         # Missing approval is treated as draft: nothing auto-publishes by accident.
         approval_status=str(d.get("approval_status") or "draft").strip(),
     )
